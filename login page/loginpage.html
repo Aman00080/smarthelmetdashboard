@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Helmet Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div id="content"></div>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🪖 Smart Helmet</h2>
+        </div>
+
+        <ul>
+    <li onclick="showPage('dashboard')"><i class="fa fa-home"></i> Dashboard</li>
+
+    <li onclick="showPage('liveride')"><i class="fa fa-motorcycle"></i> Live Ride</li>
+
+    <li onclick="showPage('gps')"><i class="fa fa-map-marker-alt"></i> GPS Tracking</li>
+
+    <li onclick="showPage('sensors')"><i class="fa fa-microchip"></i> Sensors</li>
+
+    <li onclick="showPage('analytics')"><i class="fa fa-chart-line"></i> Analytics</li>
+
+    <li onclick="showPage('settings')"><i class="fa fa-cog"></i> Settings</li>
+</ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div id="dashboard" class="page">
+    <!-- Your dashboard cards go here -->
+</div>
+
+<div id="liveride" class="page" style="display:none;">
+    <h2>Live Ride</h2>
+</div>
+
+<div id="gps" class="page" style="display:none;">
+
+    <h2>📍 GPS Tracking</h2>
+
+    <iframe
+        id="map"
+        src="https://maps.google.com/maps?q=22.3039,70.8022&z=15&output=embed"
+        width="100%"
+        height="500"
+        style="border:0; border-radius:12px;"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+<div id="sensors" class="page" style="display:none;">
+    <h2>Sensors</h2>
+</div>
+
+<div id="analytics" class="page" style="display:none;">
+
+    <h2>📊 Ride Analytics</h2>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>Speed vs Time</h3>
+            <canvas id="speedChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Distance Travelled</h3>
+            <canvas id="distanceChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Battery Level</h3>
+            <canvas id="batteryChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Ride Time</h3>
+            <canvas id="rideChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+<div id="settings" class="page" style="display:none;">
+
+    <h2>⚙ Settings</h2>
+
+    <div class="setting-card">
+
+        <h3>Theme</h3>
+
+        <label class="switch">
+            <input type="checkbox" id="themeToggle" onclick="toggleTheme()">
+            <span class="slider"></span>
+        </label>
+
+        <p id="themeText">Light Mode</p>
+
+    </div>
+
+</div>
+
+        <!-- Top Bar -->
+        <div class="topbar">
+
+            <div>
+                <h1>Smart Helmet Dashboard</h1>
+                <p id="date"></p>
+            </div>
+
+            <div class="top-right">
+
+                <span id="time"></span>
+
+                <input
+    type="text"
+    id="searchBox"
+    placeholder="Search menu..."
+    onkeypress="searchPage(event)">
+
+            </div>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Current Speed</h3>
+                <h1 id="speed">0 km/h</h1>
+            </div>
+
+            <div class="card">
+                <h3>Today's Distance</h3>
+                <h1 id="distance">0 km</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Distance</h3>
+                <h1 id="totalDistance">0 km</h1>
+            </div>
+
+            <div class="card">
+                <h3>Helmet Status</h3>
+                <h1 id="helmetStatus">OFF</h1>
+            </div>
+
+            <div class="card">
+                <h3>Bike Status</h3>
+                <h1 id="bikeStatus">Stopped</h1>
+            </div>
+
+            <div class="card">
+                <h3>Connection</h3>
+                <h1 id="connection">Offline</h1>
+            </div>
+
+        </div>
+
+        <!-- Sensor Status -->
+
+        <section class="sensor-section">
+
+            <h2>Sensor Status</h2>
+
+            <table>
+
+                <tr>
+                    <th>Sensor</th>
+                    <th>Status</th>
+                    <th>Value</th>
+                </tr>
+
+
+                <tr>
+                    <td>ADXL335</td>
+                    <td id="adxlStatus">Online</td>
+                    <td id="adxlValue">0</td>
+                </tr>
+
+                <tr>
+                    <td>GPS</td>
+                    <td id="gpsStatus">Connected</td>
+                    <td id="gpsValue">22.30,70.80</td>
+                </tr>
+
+                <tr>
+                    <td>GSM</td>
+                    <td id="gsmStatus">Connected</td>
+                    <td id="gsmValue">Strong</td>
+                </tr>
+
+                <tr>
+                    <td>Battery</td>
+                    <td>Good</td>
+                    <td id="battery">90%</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- Ride History -->
+
+        <section class="history">
+
+            <h2>Ride History</h2>
+
+            <table>
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Distance</th>
+                    <th>Average Speed</th>
+
+                </tr>
+
+                <tr>
+
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+
+                <tr>
+
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- Helmet ON/OFF -->
+
+        <section class="helmet-log">
+
+            <h2>Helmet ON / OFF Log</h2>
+
+            <table>
+
+                <tr>
+                    <th>Date</th>
+                    <th>ON Time</th>
+                    <th>OFF Time</th>
+                    <th>Duration</th>
+                </tr>
+
+                <tr>
+
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer>
+
+            Helmet :
+            <span id="footerHelmet">OFF</span>
+
+            |
+
+            Bike :
+            <span id="footerBike">Stopped</span>
+
+            |
+
+            Internet :
+            <span id="internet">Offline</span>
+
+            |
+
+            Last Update :
+            <span id="lastUpdate">--</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

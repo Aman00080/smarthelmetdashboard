@@ -1,0 +1,387 @@
+/* ===========================
+   Smart Helmet Dashboard CSS
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef4ff;
+}
+
+/* Container */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    background:#ffffff;
+    padding:20px;
+    box-shadow:2px 0 10px rgba(0,0,0,.1);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo h2{
+    color:#1565c0;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    margin:12px 0;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:18px;
+}
+
+.sidebar ul li i{
+    width:30px;
+    color:#1976d2;
+}
+
+.sidebar ul li:hover{
+    background:#1976d2;
+    color:white;
+}
+
+.sidebar ul li:hover i{
+    color:white;
+}
+
+/* Main */
+
+.main{
+    flex:1;
+    padding:25px;
+}
+
+/* Topbar */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.topbar h1{
+    color:#1565c0;
+}
+
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.top-right input{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    width:220px;
+    background:white;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+#time{
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+     gap:20px;
+     margin-bottom:30px;
+} 
+card{
+    background:linear-gradient(135deg,#1e88e5,#42a5f5);
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.card h1{
+    font-size:34px;
+}
+
+/* Sections */
+
+.sensor-section,
+.history,
+.helmet-log{
+    background:white;
+    margin-top:30px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.sensor-section h2,
+.history h2,
+.helmet-log h2{
+    margin-bottom:15px;
+    color:#1565c0;
+}
+
+/* Tables */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#1976d2;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+table tr:hover{
+    background:#f3f8ff;
+}
+
+/* Footer */
+
+footer{
+    margin-top:35px;
+    background:#1976d2;
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-radius:12px;
+}
+
+/* Status Colors */
+
+.online{
+    color:green;
+    font-weight:bold;
+}
+
+.offline{
+    color:red;
+    font-weight:bold;
+}
+
+.warning{
+    color:orange;
+    font-weight:bold;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .top-right{
+        width:100%;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .top-right input{
+        width:100%;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .card h1{
+        font-size:28px;
+    }
+
+}
+.page{
+    padding:20px;
+}
+.sidebar li.active{
+    background:#1565C0;
+    color:white;
+    border-radius:8px;
+}
+
+.sidebar li.active i{
+    color:white;
+}
+/* Settings Card */
+
+.setting-card{
+    background:white;
+    padding:20px;
+    width:300px;
+    border-radius:15px;
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+}
+
+/* Switch */
+
+.switch{
+    position:relative;
+    display:inline-block;
+    width:60px;
+    height:34px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    background:#ccc;
+    border-radius:34px;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    transition:.4s;
+}
+
+.slider:before{
+    position:absolute;
+    content:"";
+    width:26px;
+    height:26px;
+    left:4px;
+    bottom:4px;
+    background:white;
+    border-radius:50%;
+    transition:.4s;
+}
+
+input:checked + .slider{
+    background:#1565C0;
+}
+
+input:checked + .slider:before{
+    transform:translateX(26px);
+}
+
+/* Dark Theme */
+
+body.dark-mode{
+    background:#121212;
+    color:white;
+}
+
+body.dark-mode .sidebar{
+    background:#1f1f1f;
+}
+
+body.dark-mode .main{
+    background:#181818;
+}
+
+body.dark-mode .card,
+body.dark-mode .sensor-section,
+body.dark-mode .history,
+body.dark-mode .helmet-log,
+body.dark-mode .setting-card{
+    background:#2b2b2b;
+    color:white;
+}
+
+body.dark-mode table th{
+    background:#1565C0;
+}
+
+body.dark-mode table td{
+    background:#222;
+    color:white;
+}
+
+body.dark-mode footer{
+    background:#111;
+}
+.chart-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+
+    gap:20px;
+
+    margin-top:20px;
+
+}
+
+.chart-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+
+}
+
+canvas{
+
+    width:100% !important;
+
+    height:300px !important;
+
+}
